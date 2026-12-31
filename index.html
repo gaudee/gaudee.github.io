@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111522"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QR Music Player"><title>QR Music Player</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.png"><link rel="apple-touch-icon" href="./icon.png">
+<style>
+:root{color-scheme:dark;--bg:#111522;--panel:#1b2233;--line:#30394a;--ink:#f5f6ef;--muted:#a9b5c9;--accent:#a9f3d0;--accent-ink:#152c24;--warn:#ffd29b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#22374a 0,transparent 55%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100dvh}main{max-width:640px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}h1,h2,p{margin:0}h1{font-size:clamp(2rem,7vw,3rem);letter-spacing:-.07em;font-weight:850;line-height:1.04}h2{font-size:1.2rem;letter-spacing:-.02em}p{line-height:1.5}button,input,a{font:inherit}button{border:0;border-radius:14px;cursor:pointer;min-height:49px;font-weight:720;padding:12px 18px;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}.primary{background:var(--accent);color:var(--accent-ink)}.secondary{background:#293449;color:var(--ink);border:1px solid #3b465b}.plain{background:transparent;color:var(--muted);padding:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:18px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-weight:750}.logo{width:37px;height:37px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:23px}.status{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 10px}.status.ok{color:var(--accent)}.subtitle{color:var(--muted);margin-top:9px}.stack{display:grid;gap:12px}.row{display:flex;align-items:center;gap:10px}.row>*{min-width:0}.row .grow{flex:1}.small{font-size:.88rem;color:var(--muted)}input[type=text],input[type=url]{width:100%;border:1px solid #47546b;background:#141a28;color:var(--ink);border-radius:13px;font-size:16px;padding:14px}label{font-size:.9rem;font-weight:650}.code{overflow-wrap:anywhere;user-select:all;font-size:.85rem;line-height:1.6;background:#131a28;border:1px solid var(--line);border-radius:12px;padding:12px;color:#c5f6e1}.error{white-space:pre-wrap;color:var(--warn);font-size:.93rem;line-height:1.45;margin-top:12px}.scanner{position:relative;background:#121827;border-radius:19px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border:1px solid #354258}.scanner video{width:100%;height:100%;object-fit:cover}.scan-box{position:absolute;inset:20%;border:2px solid var(--accent);border-radius:20px;box-shadow:0 0 0 70px #0005;pointer-events:none}.placeholder{text-align:center;color:var(--muted);padding:25px}.qrmark{width:74px;height:74px;margin:0 auto 13px;color:var(--accent)}.art{width:100%;aspect-ratio:1;max-width:240px;background:#111827;border-radius:19px;display:grid;place-items:center;overflow:hidden;margin:0 auto;color:#657389;font-size:70px}.art img{width:100%;height:100%;object-fit:contain}.track{text-align:center;padding:16px 0 5px}.track h2{font-size:1.5rem;overflow-wrap:anywhere}.track p{margin-top:4px}.range{width:100%;accent-color:var(--accent)}.times{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:13px 0 5px}.controls button{width:58px;padding:8px;font-size:23px;display:grid;place-items:center}.controls .primary{width:76px;height:65px;font-size:26px}.spotify{display:inline-flex;align-items:center;gap:7px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:.9rem}footer{margin-top:22px;text-align:center;color:var(--muted);font-size:.83rem;line-height:1.5}details summary{cursor:pointer;color:var(--muted)}details p{margin:10px 0}.hidden,[hidden]{display:none!important}.loader{font-size:.85rem;color:var(--accent)}.badge{background:#152c24;color:var(--accent);padding:5px 9px;border-radius:999px;font-size:.77rem}a{color:var(--accent)}@media(min-width:480px){.panel{padding:24px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">♫</div> QR Music Player</div><div id="status" class="status">Non connesso</div></header>
+<h1>La musica, a portata di QR.</h1><p class="subtitle">Scansiona un link Spotify e ascolta il brano qui.</p>
+<section class="panel stack" id="setup">
+<h2>Collega Spotify Premium</h2>
+<p class="small">Accedi con il tuo account Spotify e configura il Client ID della tua app Developer.</p>
+<label for="client">Client ID</label><input id="client" type="text" placeholder="Incolla il Client ID" spellcheck="false" autocapitalize="off" autocomplete="off">
+<label>Redirect URI da aggiungere in Spotify Developer</label><div id="redirect" class="code"></div>
+<button id="copy" class="secondary">Copia indirizzo HTTPS</button>
+<button id="login" class="primary">Accedi a Spotify</button>
+<a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer" class="small">Apri Spotify Developer Dashboard</a>
+<p class="small">Non occorre il Client Secret. L'accesso usa PKCE.</p>
+</section>
+<section class="panel stack" id="scanner">
+<div class="row"><h2 class="grow">Scansiona un codice</h2><span class="badge">QR</span></div>
+<div class="scanner" id="cameraArea">
+<div class="placeholder" id="cameraPlaceholder"><svg class="qrmark" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 25V5h20M55 5h20v20M75 55v20H55M25 75H5V55"/><path d="M17 17h17v17H17zM46 17h17v17H46zM17 46h17v17H17zM47 47h7v7h-7zM61 46v17H46M26 26h0M55 26h0M26 55h0"/></svg><p>Inquadra un QR contenente un link a un brano.</p></div>
+<video id="video" playsinline muted hidden></video><div id="frame" class="scan-box" hidden></div></div>
+<button id="scan" class="primary">Apri fotocamera</button>
+<div class="row"><button id="photo" class="secondary grow">Leggi da foto</button><input id="file" type="file" accept="image/*" hidden></div>
+<label for="link">Oppure incolla il link Spotify</label><div class="row"><input class="grow" id="link" type="url" placeholder="https://open.spotify.com/track/…" autocapitalize="off" spellcheck="false"><button id="load" class="secondary">Apri</button></div>
+<p class="small" id="scanNote" aria-live="polite">La fotocamera viene usata solo nel tuo browser.</p>
+</section>
+<section class="panel stack" id="playerPanel">
+<div class="row"><h2 class="grow">In riproduzione</h2><span id="playerStatus" class="small">Non collegato</span></div>
+<div class="art"><span id="artPlaceholder">♫</span><img id="cover" alt="Copertina dell'album" hidden></div>
+<div class="track"><h2 id="title">Nessun brano selezionato</h2><p id="artist" class="small">Scansiona un codice per iniziare.</p><p id="album" class="small"></p><a id="openSpotify" class="spotify" href="#" target="_blank" rel="noopener noreferrer" hidden>Apri su Spotify</a></div>
+<input class="range" id="seek" type="range" min="0" max="1" value="0" disabled aria-label="Posizione di riproduzione"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+<div class="controls"><button id="back" class="secondary" disabled aria-label="Torna all'inizio">↺</button><button id="play" class="primary" disabled aria-label="Riproduci">▶</button></div>
+<button id="disconnect" class="plain" hidden>Disconnetti Spotify</button>
+<p id="message" class="error" role="status" aria-live="polite"></p>
+</section>
+<footer><details><summary>Privacy e assistenza</summary><p>Il Client ID e i token di accesso rimangono nella sessione del browser. Non archiviamo brani, copertine o cronologia. Il lettore usa Spotify per ottenere i metadati e riprodurre musica secondo le autorizzazioni concesse. I QR vengono decodificati sul dispositivo; le immagini non vengono inviate al server. Per revocare l'accesso, visita le <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener noreferrer">app collegate al tuo account Spotify</a>.</p><p>Su iPhone può essere necessario toccare Riproduci per autorizzare l'audio. L'anno mostrato è quello della pubblicazione dell'album indicato da Spotify.</p></details><p style="margin-top:13px">Lettore indipendente, non affiliato a Spotify.</p></footer>
+</main><script src="./app.js"></script></body></html>
